@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Cá Nhân - Phan Nguyễn Thành Long</title>
+  <style>
+    /* =====================================
+       RESET + FONT
+    ====================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f8fbfc;
+      color: #2c3e50;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    h1, h2 {
+      color: #1abc9c;
+    }
+
+    /* =====================================
+       BANNER + NAVBAR
+    ====================================== */
+    header {
+      position: relative;
+      background: linear-gradient(135deg, #16a085, #1abc9c);
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      overflow: hidden;
+    }
+
+    /* Hiệu ứng bong bóng chuyển động trong nền */
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://i.imgur.com/xB4q5xM.png') repeat;
+      opacity: 0.05;
+      animation: floatBubbles 15s infinite linear;
+    }
+
+    /* Ảnh cá nhân có hiệu ứng bay nhẹ */
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 5px solid #fff;
+      object-fit: cover;
+      animation: floatUp 3s ease-in-out infinite alternate;
+    }
+
+    header h1 {
+      font-size: 40px;
+      margin-top: 20px;
+      animation: fadeInDown 1s ease-in-out;
+    }
+
+    /* Hiệu ứng gõ chữ */
+    .typing {
+      display: inline-block;
+      border-right: 2px solid white;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: typing 4s steps(30, end), blink 0.8s infinite;
+    }
+
+    @keyframes typing { from { width: 0 } to { width: 100% } }
+    @keyframes blink { 50% { border-color: transparent } }
+    @keyframes floatBubbles { from { background-position: 0 0; } to { background-position: 1000px 1000px; } }
+    @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Navbar cố định + hiệu ứng hover */
+    nav {
+      background-color: #1abc9c;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s, color 0.3s;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: #ffeaa7;
+      transform: scale(1.1);
+    }
+
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 3px;
+      background-color: #ffeaa7;
+      border-radius: 3px;
+    }
+
+    /* =====================================
+       NỘI DUNG CHÍNH
+    ====================================== */
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 60px;
+    }
+
+    section {
+      width: 80%;
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lưới thông tin cá nhân */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .info-item span {
+      font-weight: 600;
+      color: #16a085;
+    }
+
+    /* =====================================
+       KỸ NĂNG
+    ====================================== */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .skill {
+      background: #e8fdf7;
+      border-radius: 15px;
+      padding: 15px;
+      transition: transform 0.3s;
+    }
+
+    .skill:hover {
+      transform: translateY(-5px);
+    }
+
+    /* =====================================
+       DỰ ÁN (trong MỤC TIÊU)
+    ====================================== */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 25px;
+    }
+
+    .project {
+      background: #e8fdf7;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .project-img {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-img img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+
+    .project:hover img {
+      transform: scale(1.1) rotate(1deg);
+      filter: brightness(1.2);
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(26, 188, 156, 0.85);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: all 0.5s ease;
+      padding: 15px;
+    }
+
+    .project:hover .overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 15px 0 20px;
+      padding: 10px 18px;
+      background: #1abc9c;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .btn:hover {
+      background: #16a085;
+      transform: scale(1.1);
+    }
+
+    /* =====================================
+       LIÊN HỆ
+    ====================================== */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: white;
+      font-size: 28px;
+      color: #1abc9c;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.15);
+      background: linear-gradient(135deg, #16a085, #1abc9c);
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #1abc9c;
+      color: white;
+      margin-top: 50px;
+    }
+  </style>
+
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- ===========================
+       BANNER
+  ============================ -->
+  <header>
+    <img src="C:\Users\HP\Downloads\phannguyenthanhlong\z7132510111538_aeab7fa7c41cc1df7155996cf445d7f7.jpg" alt="Ảnh cá nhân" class="avatar">
+    <h1>Phan Nguyễn Thành Long</h1>
+    <p class="typing">Front-End Developer | Designer | IT Student</p>
+  </header>
+
+  <!-- ===========================
+       NAVBAR
+  ============================ -->
+  <nav>
+    <a href="#thongtin" class="active">Thông tin</a>
+    <a href="#muctieu">Mục tiêu & Dự án</a>
+    <a href="#sothich">Sở thích</a>
+    <a href="#kynang">Kỹ năng</a>
+    <a href="#lienhe">Liên hệ</a>
+  </nav>
+
+  <!-- ===========================
+       NỘI DUNG CHÍNH
+  ============================ -->
+  <>
+    <!-- Thông tin cá nhân -->
+    <section id="thongtin">
+      <h2>Thông Tin Cá Nhân</h2>
+      <div class="info-grid">
+        <div class="info-item"><span>Họ tên:</span> Phan Nguyễn Thành Long</div>
+        <div class="info-item"><span>Ngày sinh:</span> 06/01/2006</div>
+        <div class="info-item"><span>Trường:</span> Đại học Công nghệ Thông tin</div>
+        <div class="info-item"><span>Ngành:</span> Công nghệ thông tin</div>
+        <div class="info-item"><span>Email:</span> 24050002@student.bdu.edu.vn</div>
+        <div class="info-item"><span>Địa chỉ:</span> TP. Hồ Chí Minh</div>
+      </div>
+    </section>
+
+    <!-- Mục tiêu + Dự án -->
+    <section id="muctieu">
+      <h2>Mục Tiêu & Dự Án Cá Nhân</h2>
+      <p>🎯 <strong>Mục tiêu nghề nghiệp:</strong> Trở thành lập trình viên Front-end chuyên nghiệp, sáng tạo và tạo ra những sản phẩm web thân thiện với người dùng.</p>
+
+      <hr style="margin: 25px 0; border: none; height: 2px; background: #1abc9c; border-radius: 2px;">
+
+      <div class="projects">
+        <div class="project">
+          <div class="project-img">
+            <img src="https://i.imgur.com/Z4hXrRc.png" alt="Dự án 1">
+            <div class="overlay"><p>Website giới thiệu truyện tranh đẹp mắt, có bố cục responsive.</p></div>
+          </div>
+          <h3>Website Cửa Hàng Truyện Tranh</h3>
+          <p><strong>Công nghệ:</strong> HTML, CSS, Grid, Flexbox</p>
+        </div>
+
+        <div class="project">
+          <div class="project-img">
+            <img src="https://i.imgur.com/3ZWw4L7.png" alt="Dự án 2">
+            <div class="overlay"><p>Portfolio cá nhân với animation CSS3 mượt mà.</p></div>
+          </div>
+          <h3>Portfolio Cá Nhân</h3>
+          <p><strong>Công nghệ:</strong> HTML, CSS, JavaScript</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sở thích -->
+    <section id="sothich">
+      <h2>Sở Thích</h2>
+      <ul>
+        <li>🎮 Chơi game giải trí</li>
+        <li>📚 Đọc truyện tranh</li>
+        <li>💻 Tìm hiểu lập trình web</li>
+        <li>🎧 Nghe nhạc</li>
+      </ul>
+    </section>
+
+    <!-- Kỹ năng -->
+    <section id="kynang">
+      <h2>Kỹ Năng & Ngôn Ngữ</h2>
+      <div class="skills">
+        <div class="skill"><strong>HTML / CSS</strong><br>Thiết kế giao diện web</div>
+        <div class="skill"><strong>JavaScript</strong><br>Tạo hiệu ứng và tương tác</div>
+        <div class="skill"><strong>Python</strong><br>Lập trình cơ bản</div>
+        <div class="skill"><strong>Tiếng Anh</strong><br>Đọc hiểu tài liệu kỹ thuật</div>
+      </div>
+    </section>
+
+    <!-- Liên hệ -->
+    <section id="lienhe">
+      <h2>Liên Hệ</h2>
+      <p>Kết nối với mình qua các nền tảng:</p>
+      <div class="social-links">
+  <a href="https://github.com/username" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub" width="20">
+  </a>
+  <a href="https://facebook.com/username" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="20">
+  </a>
+  <a href="https://instagram.com/username" target="_blank">
+    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" width="20">
+  </a>
+</div>
+
+  <!-- FOOTER -->
+  <footer>© 2025 Phan Nguyễn Thành Long — Portfolio cá nhân</footer>
+
+  <script>
+    // Hiệu ứng xuất hiện khi cuộn xuống
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav a");
+
+    window.addEventListener("scroll", () => {
+      const trigger = window.innerHeight * 0.85;
+      let current = "";
+
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        const id = sec.getAttribute("id");
+        if (top < trigger) sec.classList.add("show");
+        if (window.scrollY >= sec.offsetTop - 150) current = id;
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) link.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
+
+
